@@ -561,3 +561,12 @@ the estimator confirmed as standing practice promoted to `always`. Full history:
   - `scripts/audit.ps1` needs Al Moosa's `register.tsv`; on other projects write a project audit of
     the Phase 7 exit criteria instead. A watcher on a macro must key on the macro's own Excel PID.
 - **Source:** Al Moosa 2026-10-01..07, Rehab Oasis 2026-10-07 | my error | scope: always
+
+## A fresh template copy may refuse every macro - BMS_PROJECTS is now a trusted location
+- **Rule:** `Run` -> "macro may not be available ... or all macros may be disabled" on a new copy of the
+  master (no Mark-of-the-Web on it) and "Enable Content" did not help in the shared Excel instance. Fix
+  that worked: HKCU `Software\Microsoft\Office\16.0\Excel\Security\Trusted Locations\Location<n>` =
+  `C:\Users\ahmad\OneDrive\Desktop\GTS\BMS_PROJECTS\` (AllowSubfolders 1), then close the workbook
+  WITHOUT saving and reopen it in the same Excel. Ask the estimator before touching the registry. Check
+  first that the entry exists (added 2026-11-30) before suspecting anything else.
+- **Source:** SEEC Building 2026-11-30 | environment | scope: always | estimator chose "Add the folder as a Trusted Location"
