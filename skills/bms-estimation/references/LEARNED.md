@@ -561,3 +561,16 @@ the estimator confirmed as standing practice promoted to `always`. Full history:
   - `scripts/audit.ps1` needs Al Moosa's `register.tsv`; on other projects write a project audit of
     the Phase 7 exit criteria instead. A watcher on a macro must key on the macro's own Excel PID.
 - **Source:** Al Moosa 2026-10-01..07, Rehab Oasis 2026-10-07 | my error | scope: always
+
+## SEEC Building (2026-11-30) - data points and confirmations
+- **Rule:** (1) Keep the macro's controller selection when SP-heavy panels come out short; offer the PXC7.E400M
+  swap on a card but do not apply it - estimator chose "Keep the macro selection" again (confirms RDC108).
+  (2) Breakdown durations for a small supply + engineering + T&C job (1 building, 11 PXC, 149 physical /
+  2,236 BA): per diem 2 x 1.5, hotel / car / fuel 1 x 1.5, T&C 1 x 1.5, design 1 x 1, technician 1 x 1.5,
+  no tickets, contingency H71 = F71*I42 - accepted as proposed.
+  (3) Target-margin pricing: total cost does not move with BOQ M2, so M2 = 1 - BOQ cost / (total cost / (1 - GM)),
+  rounded UP (41.64% gave 29.9999%). Estimator asked for 30% gross -> M2 41.65%, 408,222 SAR. Commercial:
+  record, never auto-apply.
+  (4) GenerateWorstation over-sized the BA extension (CCA-1000-BA for 683 points); 500 + 2 x 100 was 1,068 SAR
+  cheaper - always price the cheapest cover.
+- **Source:** SEEC Building 2026-11-30 | estimator choices + my findings | scope: always for (1), (3) method, (4); data point for (2)
