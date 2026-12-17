@@ -77,6 +77,14 @@ the estimator confirmed as standing practice promoted to `always`. Full history:
   schematic choice -> name cell B once per block. Reason in IOSummary Q (never P - P is the protocol),
   EquipmentList F. Assumed SP counts and assumed valve/damper sizes are ALWAYS yellow.
 - **Source:** Al Moosa 2026-10-01 | GTS standard | scope: always | "no every thing yellow like that"
+- **No control schematic / IO list in the tender = every GTS-block point is yellow (IFF Riyadh
+  2026-12-17):** points copied from a GTS block (fan status / trip / HOA / DPS, filters, coil, sensors,
+  dampers) are assumptions, not "drawing" points - yellow the point name, its per-unit cell, its total
+  cell and its device, with "not in the tender - from GTS block" in the note. White only for points the
+  spec writes out (PMU parameters, UPS / PDU lists, FA alarms, DB aux on/off/trip) or a drawing shows
+  (VFD on the LV schematic). The same rule applies to the side workbooks (takeoff / IO sources), and a
+  summary total that contains assumed points is yellow too. My error | scope: always | "if io point are
+  not good color them in yellow".
 
 ---
 
