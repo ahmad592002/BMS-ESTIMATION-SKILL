@@ -261,6 +261,13 @@ the estimator confirmed as standing practice promoted to `always`. Full history:
   and VFD signals; the template Cover notes exclude them. Ask on the next IO-list-only tender before
   applying LEARNED C "Valves".
 - **Source:** Rehab Oasis 2026-10-08 | estimator's final BOQ (reason not given) | scope: this project
+- **IFF Riyadh 2026-12-22 (drawings + spec, no schedules / IO list):** estimator again excluded valves,
+  valve / damper actuators, VFDs and meters - "just point of all and field device needed like sensors".
+  Asked whether this is GTS practice: "no is just this project". So it stays a per-project choice -
+  ask each tender, never apply by default. Damper points stay (command + status) with no device and
+  "actuator by others" in the note. The VAV / CAV compact controller (DXR1.M09PLZ-112, integrated
+  damper drive) is NOT an "actuator" exclusion: estimator kept it ("if u r sure about them add them")
+  when the spec / BMS schematic put the VAV controllers on the BMS.
 
 ## Plant with its own controller -> BACnet IP integration only
 - **Rule:** When a plant has its own controller (chilled water plant run by a chiller plant manager
