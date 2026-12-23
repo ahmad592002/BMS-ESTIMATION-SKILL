@@ -72,8 +72,8 @@ raw data -> EquipmentList -> IOSummary -> DDC List -> DDCSummary -> DDCFullSumma
 - **Yellow only the cell in doubt**, reason beside it (IOSummary column Q, EquipmentList column F).
   Assumed software-point counts are always yellow.
 - **Project root holds only final files**; backups and superseded files go to `Old Versions`.
-- **Phase 3 - PXC panels only** (drawn PLC/RIO -> DDCP), every row <= 250 incl. spare, network rows
-  floor by floor; **FCU/VAV = 7 SP integration**; **higher number wins** on every quantity doubt.
+- **Phase 3 - PXC panels only** (drawn PLC/RIO -> DDCP), every row <= 250 incl. spare;
+  **IP points: no DDC panel, not in the DDC List**; **FCU/VAV = 7 SP integration**; **higher number wins** on every quantity doubt.
 - **Valves priced on two rows** (PICV / globe / butterfly models in LEARNED C); sizes yellow.
 - **Phase 7 - BOQ -> pf_refill -> Breakdown**; Product Finder G11 = 0 (discount once, in E23).
 - **Finish**: regenerate the side files from the final workbook; a final revision is read-only and
@@ -90,7 +90,7 @@ These are refusals, not warnings. Never present a phase that fails its gate - fi
 
 | Phase | Gate |
 |---|---|
-| 3 | `Assigned` == `Total` on **every** column of `DDC List` |
+| 3 | `Assigned` == `Total` on **every** non-IP column of `DDC List`; IP-only equipment not assigned, no panel |
 | 3, 4 | **No DDC over 250 points** (physical + software), tested **with** the `Options` spare factor |
 | 4 | Every panel's module capacity >= its IO demand including spare |
 | 5 | DDCFullSummary == DDCSummary == IOSummary point totals |

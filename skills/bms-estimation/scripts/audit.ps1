@@ -87,8 +87,12 @@ $dl = $wb.Worksheets.Item("DDC List"); $dlLastC = $dl.Cells.Item(2, $dl.Columns.
 $DLV = $dl.Range($dl.Cells.Item(1, 1), $dl.Cells.Item($dlLastR, $dlLastC)).Value2
 $nb = @(); for ($c = 2; $c -le $dlLastC; $c++) { $i = $c - 1; if ($i -le $blocks.Count) { if (([string]$DLV[2, $c]).Trim() -ne $blocks[$i - 1].Name -or (N $DLV[3, $c]) -ne $blocks[$i - 1].Qty) { $nb += "col $c" } } }
 Chk 3 'DDC List columns == IOSummary blocks (name, qty)' $(if ($nb -or ($dlLastC - 1) -ne $blocks.Count) { 'FAIL' } else { 'PASS' }) "$($dlLastC - 1) columns. $($nb -join ',')"
-$ua = @(); for ($c = 2; $c -le $dlLastC; $c++) { $s = 0; for ($r = 5; $r -le $dlLastR; $r++) { $s += N $DLV[$r, $c] }; if ($s -ne (N $DLV[3, $c]) -or (N $DLV[4, $c]) -ne $s) { $ua += "col $c ($s vs $($DLV[3,$c]))" } }
-Chk 3 'GATE Assigned == Total, every column' $(if ($ua) { 'FAIL' } else { 'PASS' }) (($ua | Select-Object -First 8) -join '; ')
+# IP-only blocks (no hardwired points, every SP row tagged IP / TCP) get no DDC: Assigned must be 0 (LEARNED section D)
+$ipOnly = @{}; $ipPts = 0.0; for ($i = 0; $i -lt $blocks.Count; $i++) { $b = $blocks[$i]; $hw = 0; $ipSp = 0; $othSp = 0; foreach ($k in 3..6) { $hw += N $IOV[$b.T, $k] }
+  for ($r = $b.Q; $r -lt $b.T; $r++) { $v = N $IOV[$r, 7]; if ($v -gt 0) { if ([string]$IOV[$r, 16] -match '/IP|TCP') { $ipSp += $v } else { $othSp += $v } } }
+  if ($hw -eq 0 -and $ipSp -gt 0 -and $othSp -eq 0) { $ipOnly[$i + 1] = 1; $ipPts += $ipSp * $b.Qty } }
+$ua = @(); for ($c = 2; $c -le $dlLastC; $c++) { $s = 0; for ($r = 5; $r -le $dlLastR; $r++) { $s += N $DLV[$r, $c] }; if ($ipOnly[$c - 1]) { if ($s -ne 0) { $ua += "col $c IP-only but assigned $s" }; continue }; if ($s -ne (N $DLV[3, $c]) -or (N $DLV[4, $c]) -ne $s) { $ua += "col $c ($s vs $($DLV[3,$c]))" } }
+Chk 3 'GATE Assigned == Total, every column (IP-only: 0)' $(if ($ua) { 'FAIL' } else { 'PASS' }) (($ua | Select-Object -First 8) -join '; ')
 $spare = N $wb.Worksheets.Item("Options").Range("B1").Value2
 $per = @{}; for ($i = 0; $i -lt $blocks.Count; $i++) { $b = $blocks[$i]; $t = 0; foreach ($k in 3..7) { $t += N $IOV[$b.T, $k] }; $per[$i + 1] = $t }
 $over = @(); $maxL = 0; $names = @{}; $dupP = @(); $ptsAll = 0
@@ -96,7 +100,7 @@ for ($r = 5; $r -le $dlLastR; $r++) { $pn = [string]$DLV[$r, 1]; if (-not $pn) {
   $l = 0; for ($c = 2; $c -le $dlLastC; $c++) { $l += (N $DLV[$r, $c]) * $per[$c - 1] }; $ptsAll += $l; $ws_ = [math]::Round($l * (1 + $spare)); if ($ws_ -gt $maxL) { $maxL = $ws_ }; if ($ws_ -gt 250) { $over += "$pn=$ws_" } }
 Chk 3 'GATE no panel > 250 incl. spare' $(if ($over) { 'FAIL' } else { 'PASS' }) "$($names.Count) panels, max $maxL. $($over -join '; ')"
 Chk 3 'Panel names unique' $(if ($dupP) { 'FAIL' } else { 'PASS' }) ($dupP -join '; ')
-Chk 3 'Points across panels == IOSummary' $(if ([math]::Abs($ptsAll - ($tot | Measure-Object -Sum).Sum) -lt 0.5) { 'PASS' } else { 'FAIL' }) "panels $ptsAll vs IOSummary $(($tot | Measure-Object -Sum).Sum)"
+Chk 3 'Points across panels == IOSummary less IP-only' $(if ([math]::Abs($ptsAll + $ipPts - ($tot | Measure-Object -Sum).Sum) -lt 0.5) { 'PASS' } else { 'FAIL' }) "panels $ptsAll + IP-only $ipPts vs IOSummary $(($tot | Measure-Object -Sum).Sum)"
 Chk 3 'Panel rows within macro range A5:A200' $(if ($dlLastR -le 200) { 'PASS' } else { 'FAIL' }) "last row $dlLastR"
 $fmtBad = @(); if ($dl.Cells.Item(2, $dlLastC).Interior.Color -ne 14806254) { $fmtBad += 'row2 fill last col' }; if ($dl.Cells.Item($dlLastR, $dlLastC).Borders.Item(9).LineStyle -ne 1) { $fmtBad += 'border last cell' }
 Chk 3 'DDC List design covers all columns/rows' $(if ($fmtBad) { 'FAIL' } else { 'PASS' }) ($fmtBad -join '; ')

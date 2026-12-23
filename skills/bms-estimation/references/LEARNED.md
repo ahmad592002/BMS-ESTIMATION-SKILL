@@ -299,7 +299,7 @@ the estimator confirmed as standing practice promoted to `always`. Full history:
 
 ## No DDC over 250 points incl. spare - network rows too
 - **Rule:** Physical + SP, with the Options spare applied, <= 250 for EVERY DDC List row, including
-  "virtual" rows for IP unitary controllers / VRF gateways (else the BOQ shows "Need To Seperate").
+  serial network rows (IP-only equipment is not in the DDC List at all) (else the BOQ shows "Need To Seperate").
   Split overloaded panels into separate panels `<drawn name>-1`, `-2`... filled floor by floor.
 - **Source:** SDA 2026-09-28, Al Moosa 2026-10-02 | GTS standard (250 cap) | scope: always; the
   `-1/-2` naming and network-panels-per-floor were Al Moosa choices - confirm on the next project
@@ -311,14 +311,18 @@ the estimator confirmed as standing practice promoted to `always`. Full history:
   cell lies below row 3000 need their headers added by script - say so and verify every column.
 - **Source:** RDC108 AI Data Center 2026-10-27 | estimator instruction | scope: always (candidate) | "you should use the ddc generate in the excel button"
 
-## Only IP equipment needs no DDC - everything else is counted on a DDC
-- **Rule:** DDC load (and the 250 gate) = hardwired DI/AI/AO/DO + BACnet MSTP SP + Modbus RTU / RS485
-  SP. Only IP equipment (BACnet IP, Modbus TCP/IP - incl. RS485 devices behind a Modbus TCP gateway,
-  e.g. busway) goes on integration rows (`INT-<bldg>-CHW PLANT / BMS SERVER / EPMS SERVER`) so
-  Assigned == Total still holds; those rows get no controller in Phase 4. Decide RTU vs TCP per family
-  from the EPMS schematic link labels, the spec (PQM serial only) and the BOQ wording. Panels over
-  250 incl. spare split into `<drawn name>-1`, `-2`.
-- **Source:** RDC108 AI Data Center 2026-10-26/27 | estimator instruction | scope: this project, candidate for always | "don't take modbus ip in point counting in the ddc list" -> "the only thing don't need it is the ip all other need ddc panel"
+## IP points get NO DDC panel and are NOT put in the DDC List - everything else is
+- **Rule:** Equipment whose points are all IP (BACnet/IP, Modbus TCP/IP, incl. RS485 devices behind a
+  Modbus TCP gateway) gets no panel, no controller and no enclosure, and is not assigned in the DDC List:
+  create no `INT-...` rows for it. Its column may stay (the header button makes it) with Assigned 0.
+  Its points stay in IOSummary (column P = the IP protocol), the Workstation and the BA licence.
+  DDC load (and the 250 gate) = hardwired DI/AI/AO/DO + BACnet MS/TP + Modbus RTU / RS485 SP. Equipment
+  with hardwired or serial points as well goes on a DDC. Decide RTU vs TCP per family from the drawings,
+  the spec and the BOQ wording.
+- **Checks:** Assigned == Total on every non-IP column, 0 on IP-only columns; DDCSummary = DDCFullSummary
+  = IOSummary minus the IP-only points (state that number); no PXC or enclosure in the BOQ for IP points.
+- **Replaces** every `INT-` / network-row instruction for IP equipment elsewhere in this file.
+- **Source:** IFF Riyadh 2026-12-23 | estimator instruction (reason not given) | scope: always | "when the points is ip don't add for it ddc panel don't put it in the ddc list". Earlier: RDC108 2026-10-26/27 | "the only thing don't need it is the ip all other need ddc panel"
 
 ## GTS uses PXC, never PLC - every panel is a DDCP
 - **Rule:** Panels drawn as PLC / RIO (chiller plant manager, MV/LV PLC, remote IO) are priced as PXC
@@ -365,7 +369,7 @@ the estimator confirmed as standing practice promoted to `always`. Full history:
   Rotortrade DXR1 + QMX1 x47 duplicated, ~58k SAR).
 - **Source:** Rotortrade 2026-10-14 | my error | scope: always
 
-## DDCSummary panel count must equal DDC List rows - network rows included
+## DDCSummary panel count must equal DDC List rows - serial network rows included
 - **Rule:** In every audit compare the DDC names in DDCSummary with DDC List column A. Rehab final:
   DDC List 24 rows (21 panels + 3 EMS network rows), DDCSummary 21 - the network rows were added after
   the last GenerateDDCSummary, so 494 SP had no controller in the BOQ while the BA licence did count
