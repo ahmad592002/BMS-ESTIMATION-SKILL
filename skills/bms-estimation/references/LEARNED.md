@@ -320,6 +320,14 @@ the estimator confirmed as standing practice promoted to `always`. Full history:
   250 incl. spare split into `<drawn name>-1`, `-2`.
 - **Source:** RDC108 AI Data Center 2026-10-26/27 | estimator instruction | scope: this project, candidate for always | "don't take modbus ip in point counting in the ddc list" -> "the only thing don't need it is the ip all other need ddc panel"
 
+## Place every item from the drawings before assuming a split
+- **Rule:** Panels stand at the drawn DDC positions (join close neighbours, split above 250 points). Find each
+  item's place in the data first: dampers / jet fans by symbol coordinates (`pdftotext -bbox`), boards by the
+  LOCATION text on the LV schematics, fans by the MCC that feeds them, FCUs by chilled water riser branch,
+  meters by schematic symbol, small buildings by the site key plan. Yellow only where no drawing shows it, with
+  the evidence per item in the DDC List Sources workbook. Never share items over panels pro-rata before this.
+- **Reason:** not given (asked) | **Source:** waterpark + hotel tender 2026-12-31, estimator correction, Phase 3 | scope: this project
+
 ## GTS uses PXC, never PLC - every panel is a DDCP
 - **Rule:** Panels drawn as PLC / RIO (chiller plant manager, MV/LV PLC, remote IO) are priced as PXC
   panels named `DDCP-<bldg>-<level>-<next nn>`; equipment names say "via DDC". Keep a drawn-tag ->
