@@ -569,3 +569,17 @@ the estimator confirmed as standing practice promoted to `always`. Full history:
   - `scripts/audit.ps1` needs Al Moosa's `register.tsv`; on other projects write a project audit of
     the Phase 7 exit criteria instead. A watcher on a macro must key on the macro's own Excel PID.
 - **Source:** Al Moosa 2026-10-01..07, Rehab Oasis 2026-10-07 | my error | scope: always
+
+## Valves & actuators as their own BOQ and their own Cover price line
+- **Rule (standard on EVERY project, do not ask):** three BOQ sheets - BOQ (main, with damper actuators), BOQ Valves,
+  BOQ VAV - each with its own Cover Page price line; Breakdown D9 / D24 / D25 sum the three. `scripts/split_boq_3sheets.ps1`
+  (-f workbook -bas `scripts/BOQModule_split.bas` -bk backup) does it with gates and puts the SMC3 BOQ macro in the workbook,
+  so the button keeps the split. Leave out a sheet that would have no lines. Method: split the generated BOQ: copy the BOQ sheet as "BOQ Valves" (title "BOQ (Valves &
+  Actuators)"), keep only `Category = Valves & Actuator` rows there (valve bodies + VALVE actuators only - damper actuators stay in the main BOQ, estimator SMC3 2026-12-09 "this for damper not valve"). SMC3 also split the VAV devices (DXR1 + QMX1 + QPA2000) into a third sheet "BOQ VAV" with its own Cover line - same method, delete them from BOQ, renumber both.
+  Breakdown D9 = BOQ TOTAL + 'BOQ Valves' TOTAL (D24 / D25 the same for AL FANAR / LOCAL) so the margin
+  still covers everything; Product Finder K14 already holds the valves (Siemens). Cover: copy the
+  redundancy-server block (4 rows) below it as "Total Price for Valves & Actuators (Supply)" = 'BOQ
+  Valves' TOTAL; main line = BOQ TOTAL, titled "(excluding Valves & Actuators)". Gate: main + valves =
+  Breakdown D9. StartBOQGeneration rewrites one BOQ - re-run the split (scratchpad split_boq.ps1 pattern)
+  after every BOQ regeneration, and pf_refill must read BOTH BOQ sheets.
+- **Source:** SMC3 Hospital 2026-12-09 | estimator instruction ("make 2 boq ... one for valves and actuator ... in the cover page like the redundant server") | scope: this project, candidate for always Confirmed 2026-12-31 (waterpark + hotel tender): "do like the last project split the boq and in the cover page", asked if for every project: "yes" -> **scope: always**.
